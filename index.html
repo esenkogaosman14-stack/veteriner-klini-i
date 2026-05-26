@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hekimoğlu Veteriner Kliniği | Denizli</title>
+<meta name="description" content="Evcil dostlarınız için güvenilir veteriner hizmetleri. Denizli Merkezefendi'de koruyucu hekimlik, teşhis ve tedavi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF7F2;
+    --cream-dark: #F0EBE1;
+    --bark: #2C1F0E;
+    --bark-mid: #5C4429;
+    --teal: #1A7A6B;
+    --teal-light: #E8F4F1;
+    --teal-mid: #2E9E8C;
+    --gold: #C4973A;
+    --gold-light: #FBF4E6;
+    --warm-gray: #8C7B6B;
+    --white: #FFFFFF;
+    --shadow: 0 4px 32px rgba(44,31,14,0.10);
+    --radius: 16px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--bark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(92,68,41,0.08);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px;
+    transition: box-shadow .3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 24px rgba(44,31,14,0.10); }
+
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 40px; height: 40px; border-radius: 12px;
+    background: var(--teal);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-icon svg { width: 22px; height: 22px; fill: white; }
+  .logo-text { line-height: 1.2; }
+  .logo-text strong {
+    display: block; font-family: 'Playfair Display', serif;
+    font-size: 15px; color: var(--bark); font-weight: 700;
+  }
+  .logo-text span { font-size: 11px; color: var(--warm-gray); letter-spacing: .04em; }
+
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; font-size: 14px; font-weight: 500;
+    color: var(--bark-mid); letter-spacing: .01em;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+
+  .nav-cta {
+    background: var(--teal); color: white;
+    padding: 10px 22px; border-radius: 50px;
+    font-size: 14px; font-weight: 500;
+    text-decoration: none;
+    transition: background .2s, transform .15s;
+    white-space: nowrap;
+  }
+  .nav-cta:hover { background: var(--teal-mid); transform: translateY(-1px); }
+
+  .hamburger { display: none; cursor: pointer; background: none; border: none; padding: 4px; }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--bark); border-radius: 2px; margin: 5px 0;
+    transition: .3s;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 72px 5% 0;
+    gap: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; top: -100px; right: -80px;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(26,122,107,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-content { padding-top: 40px; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--teal-light);
+    color: var(--teal);
+    padding: 8px 16px; border-radius: 50px;
+    font-size: 13px; font-weight: 500;
+    margin-bottom: 28px;
+    border: 1px solid rgba(26,122,107,0.15);
+  }
+  .hero-badge::before {
+    content: '';
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--teal); flex-shrink: 0;
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+  @keyframes pulse-dot {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .5; transform: scale(.8); }
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.12;
+    color: var(--bark);
+    margin-bottom: 24px;
+  }
+  .hero h1 em {
+    font-style: normal; color: var(--teal);
+  }
+
+  .hero-desc {
+    font-size: 17px; line-height: 1.7;
+    color: var(--warm-gray);
+    max-width: 460px;
+    margin-bottom: 40px;
+  }
+
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--teal); color: white;
+    padding: 14px 28px; border-radius: 50px;
+    font-size: 15px; font-weight: 500;
+    text-decoration: none;
+    transition: background .2s, transform .15s, box-shadow .2s;
+    box-shadow: 0 4px 20px rgba(26,122,107,0.25);
+  }
+  .btn-primary:hover {
+    background: var(--teal-mid);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(26,122,107,0.32);
+  }
+  .btn-primary svg { width: 18px; height: 18px; fill: currentColor; }
+
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--bark-mid); font-size: 15px; font-weight: 500;
+    text-decoration: none;
+    padding: 14px 20px;
+    border-radius: 50px;
+    border: 1.5px solid rgba(92,68,41,0.2);
+    transition: border-color .2s, color .2s;
+  }
+  .btn-secondary:hover { border-color: var(--teal); color: var(--teal); }
+
+  .hero-stats {
+    display: flex; gap: 40px; margin-top: 52px;
+    padding-top: 36px;
+    border-top: 1px solid rgba(92,68,41,0.10);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px; font-weight: 700; color: var(--bark);
+    line-height: 1;
+  }
+  .stat-label { font-size: 13px; color: var(--warm-gray); margin-top: 4px; }
+
+  .hero-visual {
+    display: flex; flex-direction: column; gap: 16px;
+    padding-top: 110px;
+  }
+
+  .hero-card-main {
+    background: white;
+    border-radius: 24px;
+    padding: 0;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+
+  .hero-img-placeholder {
+    width: 100%; height: 320px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-img-placeholder img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .5s ease;
+  }
+  .hero-card-main:hover .hero-img-placeholder img { transform: scale(1.04); }
+
+  .paw-icon {
+    width: 80px; height: 80px; fill: rgba(26,122,107,0.25);
+    position: relative; z-index: 1;
+  }
+
+  .hero-card-info {
+    padding: 20px 24px 24px;
+  }
+  .hero-card-info .tag {
+    font-size: 11px; font-weight: 600; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--teal);
+    margin-bottom: 6px;
+  }
+  .hero-card-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; color: var(--bark);
+  }
+
+  .hero-cards-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .mini-card {
+    background: white; border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 2px 16px rgba(44,31,14,0.07);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .mini-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(44,31,14,0.12); }
+
+  .mini-card-icon {
+    width: 40px; height: 40px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 12px;
+  }
+  .mini-card-icon svg { width: 20px; height: 20px; }
+  .mini-card-icon.teal { background: var(--teal-light); }
+  .mini-card-icon.gold { background: var(--gold-light); }
+  .mini-card-icon.teal svg { fill: var(--teal); }
+  .mini-card-icon.gold svg { fill: var(--gold); }
+
+  .mini-card h4 { font-size: 14px; font-weight: 600; color: var(--bark); margin-bottom: 3px; }
+  .mini-card p { font-size: 12px; color: var(--warm-gray); line-height: 1.5; }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 96px 5%; }
+
+  .section-label {
+    font-size: 12px; font-weight: 600; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--teal);
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3.5vw, 44px);
+    line-height: 1.2; color: var(--bark);
+    margin-bottom: 18px;
+  }
+  .section-desc {
+    font-size: 17px; line-height: 1.7; color: var(--warm-gray);
+    max-width: 560px;
+  }
+
+  /* ── SERVICES ── */
+  .services { background: var(--white); }
+
+  .services-header {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: end;
+    margin-bottom: 60px;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .service-card {
+    background: var(--cream);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    transition: transform .25s, box-shadow .25s, background .2s;
+    border: 1.5px solid transparent;
+    cursor: default;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; bottom: -40px; right: -40px;
+    width: 120px; height: 120px; border-radius: 50%;
+    background: rgba(26,122,107,0.05);
+    transition: transform .4s;
+  }
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(44,31,14,0.12);
+    background: white;
+    border-color: rgba(26,122,107,0.12);
+  }
+  .service-card:hover::before { transform: scale(1.5); }
+
+  .service-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px; color: var(--teal);
+    font-weight: 600; margin-bottom: 20px;
+    letter-spacing: .05em;
+  }
+  .service-icon-wrap {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: var(--teal-light);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+    transition: background .2s;
+  }
+  .service-card:hover .service-icon-wrap { background: var(--teal); }
+  .service-icon-wrap svg { width: 26px; height: 26px; fill: var(--teal); transition: fill .2s; }
+  .service-card:hover .service-icon-wrap svg { fill: white; }
+
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px; color: var(--bark);
+    margin-bottom: 10px;
+  }
+  .service-card p {
+    font-size: 14px; line-height: 1.65; color: var(--warm-gray);
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+
+  .about-visual { position: relative; }
+
+  .about-img-wrap {
+    border-radius: 24px; overflow: hidden;
+    height: 440px;
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+  .about-img-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+    transition: transform .5s ease;
+  }
+  .about-img-wrap:hover img { transform: scale(1.03); }
+
+  .about-badge-float {
+    position: absolute; bottom: -24px; right: -24px;
+    background: white; border-radius: 20px;
+    padding: 18px 22px;
+    box-shadow: 0 4px 24px rgba(44,31,14,0.14);
+    text-align: center; min-width: 130px;
+  }
+  .about-badge-float strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 30px; color: var(--teal); line-height: 1;
+  }
+  .about-badge-float span { font-size: 12px; color: var(--warm-gray); }
+
+  .about-content .section-desc { margin-bottom: 32px; max-width: 100%; }
+
+  .feature-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+  .feature-list li {
+    display: flex; align-items: flex-start; gap: 14px;
+    font-size: 15px; color: var(--bark-mid);
+  }
+  .feature-check {
+    width: 24px; height: 24px; border-radius: 8px;
+    background: var(--teal-light);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .feature-check svg { width: 14px; height: 14px; fill: var(--teal); }
+
+  /* ── HOURS ── */
+  .hours-section {
+    background: var(--bark);
+    color: white;
+    border-radius: 28px;
+    padding: 64px 5%;
+    margin: 0 5% 96px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .hours-section::before {
+    content: '';
+    position: absolute; top: -80px; right: -60px;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: rgba(26,122,107,0.15);
+    pointer-events: none;
+  }
+
+  .hours-left .section-label { color: var(--teal-mid); }
+  .hours-left .section-title { color: white; margin-bottom: 20px; }
+  .hours-left p { color: rgba(255,255,255,0.6); font-size: 16px; line-height: 1.7; margin-bottom: 28px; }
+
+  .hours-table { width: 100%; border-collapse: collapse; }
+  .hours-table tr { border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .hours-table tr:last-child { border: none; }
+  .hours-table td {
+    padding: 14px 0; font-size: 15px;
+  }
+  .hours-table td:first-child { color: rgba(255,255,255,0.55); }
+  .hours-table td:last-child { text-align: right; color: white; font-weight: 500; }
+  .hours-table tr.today td { }
+  .hours-table tr.today td:first-child { color: var(--teal-mid); font-weight: 600; }
+  .badge-open {
+    background: rgba(46,158,140,0.2); color: var(--teal-mid);
+    font-size: 11px; font-weight: 600; letter-spacing: .06em;
+    padding: 3px 10px; border-radius: 50px;
+    margin-left: 8px;
+  }
+
+  .emergency-box {
+    background: rgba(26,122,107,0.15);
+    border: 1px solid rgba(26,122,107,0.3);
+    border-radius: 16px; padding: 20px 24px;
+    display: flex; gap: 16px; align-items: flex-start;
+    margin-top: 24px;
+  }
+  .emergency-box svg { width: 22px; height: 22px; fill: var(--teal-mid); flex-shrink: 0; margin-top: 2px; }
+  .emergency-box strong { display: block; color: white; margin-bottom: 4px; font-size: 14px; }
+  .emergency-box span { font-size: 13px; color: rgba(255,255,255,0.55); }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    padding: 0 5% 96px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: start;
+  }
+
+  .contact-info .section-title { margin-bottom: 12px; }
+  .contact-info .section-desc { margin-bottom: 40px; }
+
+  .contact-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    margin-bottom: 28px;
+  }
+  .contact-item-icon {
+    width: 46px; height: 46px; border-radius: 14px;
+    background: var(--teal-light);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-item-icon svg { width: 22px; height: 22px; fill: var(--teal); }
+  .contact-item h4 { font-size: 13px; color: var(--warm-gray); margin-bottom: 4px; }
+  .contact-item a, .contact-item p {
+    font-size: 16px; font-weight: 500; color: var(--bark);
+    text-decoration: none;
+  }
+  .contact-item a:hover { color: var(--teal); }
+
+  .contact-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 36px; }
+
+  .btn-whatsapp {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #25D366; color: white;
+    padding: 13px 24px; border-radius: 50px;
+    font-size: 14px; font-weight: 500;
+    text-decoration: none;
+    transition: background .2s, transform .15s;
+  }
+  .btn-whatsapp:hover { background: #20bc5a; transform: translateY(-2px); }
+  .btn-whatsapp svg { width: 18px; height: 18px; fill: white; }
+
+  .btn-call {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--gold-light);
+    border: 1.5px solid rgba(196,151,58,0.3);
+    color: var(--bark-mid);
+    padding: 13px 24px; border-radius: 50px;
+    font-size: 14px; font-weight: 500;
+    text-decoration: none;
+    transition: all .2s;
+  }
+  .btn-call:hover { background: var(--gold); color: white; border-color: var(--gold); }
+  .btn-call svg { width: 18px; height: 18px; fill: currentColor; }
+
+  .map-embed {
+    border-radius: 20px; overflow: hidden;
+    box-shadow: var(--shadow);
+    height: 360px;
+    background: var(--cream-dark);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 12px;
+    border: 1.5px solid rgba(92,68,41,0.08);
+    text-decoration: none;
+  }
+  .map-embed svg { width: 40px; height: 40px; fill: var(--teal); }
+  .map-embed span {
+    font-size: 14px; color: var(--warm-gray);
+    font-weight: 500;
+  }
+  .map-embed:hover { border-color: var(--teal); }
+
+  /* ── GALLERY ── */
+  .gallery-section { background: var(--white); padding: 96px 5%; }
+  .gallery-header { text-align: center; margin-bottom: 48px; }
+  .gallery-header .section-desc { margin: 0 auto; }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    gap: 14px;
+  }
+  .gallery-item {
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+  .gallery-item img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+    transition: transform .5s ease;
+  }
+  .gallery-item:hover img { transform: scale(1.06); }
+  .gallery-item.tall { grid-row: span 2; }
+  .gallery-item .overlay {
+    position: absolute; inset: 0;
+    background: rgba(26,122,107,0);
+    transition: background .3s;
+    display: flex; align-items: flex-end; padding: 16px;
+  }
+  .gallery-item:hover .overlay { background: rgba(26,122,107,0.25); }
+  .gallery-item .overlay span {
+    color: white; font-size: 13px; font-weight: 500;
+    opacity: 0; transform: translateY(8px);
+    transition: opacity .3s, transform .3s;
+  }
+  .gallery-item:hover .overlay span { opacity: 1; transform: translateY(0); }
+
+  .gallery-item.h220 img { height: 220px; }
+  .gallery-item.h460 img { height: 460px; }
+
+  /* Lightbox */
+  .lightbox {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.88);
+    align-items: center; justify-content: center;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 88vw; max-height: 86vh;
+    border-radius: 12px; object-fit: contain;
+    box-shadow: 0 8px 64px rgba(0,0,0,0.5);
+  }
+  .lightbox-close {
+    position: absolute; top: 20px; right: 24px;
+    background: rgba(255,255,255,0.12); border: none; color: white;
+    width: 40px; height: 40px; border-radius: 50%;
+    font-size: 20px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .2s;
+  }
+  .lightbox-close:hover { background: rgba(255,255,255,0.22); }
+
+  @media (max-width: 700px) {
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item.tall { grid-row: span 1; }
+    .gallery-item.h460 img { height: 200px; }
+  }
+
+  /* ── REVIEWS ── */
+  .reviews-section { background: var(--cream-dark); padding: 96px 5%; }
+  .reviews-header { text-align: center; margin-bottom: 60px; }
+  .reviews-header .section-desc { margin: 0 auto; text-align: center; }
+
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .review-card {
+    background: white; border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: 0 2px 16px rgba(44,31,14,0.06);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .review-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 28px rgba(44,31,14,0.12);
+  }
+
+  .stars { display: flex; gap: 3px; margin-bottom: 16px; }
+  .stars svg { width: 16px; height: 16px; fill: var(--gold); }
+
+  .review-text {
+    font-size: 15px; line-height: 1.65; color: var(--bark-mid);
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  .reviewer { display: flex; align-items: center; gap: 12px; }
+  .reviewer-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--teal-light);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600; font-size: 15px; color: var(--teal);
+    flex-shrink: 0;
+  }
+  .reviewer-name { font-weight: 600; font-size: 14px; color: var(--bark); }
+  .reviewer-date { font-size: 12px; color: var(--warm-gray); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bark);
+    color: rgba(255,255,255,0.55);
+    padding: 48px 5% 32px;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 60px; margin-bottom: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-brand .logo { margin-bottom: 16px; }
+  .footer-brand .logo-text strong { color: white; }
+  .footer-brand p { font-size: 14px; line-height: 1.7; max-width: 280px; }
+
+  .footer-col h5 {
+    font-size: 13px; font-weight: 600; letter-spacing: .06em;
+    text-transform: uppercase; color: rgba(255,255,255,0.35);
+    margin-bottom: 18px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a {
+    text-decoration: none; font-size: 14px; color: rgba(255,255,255,0.55);
+    transition: color .2s;
+  }
+  .footer-col ul li a:hover { color: var(--teal-mid); }
+
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px;
+  }
+  .social-links { display: flex; gap: 12px; }
+  .social-links a {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.55); text-decoration: none;
+    font-size: 16px; transition: background .2s, color .2s;
+  }
+  .social-links a:hover { background: var(--teal); color: white; }
+  .social-links a svg { width: 18px; height: 18px; fill: currentColor; }
+
+  /* ── MOBILE NAV PANEL ── */
+  .mobile-nav {
+    display: none;
+    position: fixed; top: 72px; left: 0; right: 0;
+    background: rgba(250,247,242,0.97);
+    backdrop-filter: blur(12px);
+    padding: 24px 5%;
+    border-bottom: 1px solid rgba(92,68,41,0.08);
+    z-index: 99;
+    flex-direction: column; gap: 4px;
+  }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a {
+    text-decoration: none; font-size: 16px; font-weight: 500;
+    color: var(--bark-mid); padding: 12px 0;
+    border-bottom: 1px solid rgba(92,68,41,0.06);
+    transition: color .2s;
+  }
+  .mobile-nav a:hover { color: var(--teal); }
+  .mobile-nav a.cta {
+    margin-top: 8px; background: var(--teal); color: white;
+    text-align: center; border-radius: 50px; border: none;
+    padding: 13px;
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 110px; padding-bottom: 60px; }
+    .hero-visual { padding-top: 0; }
+    .services-header { grid-template-columns: 1fr; gap: 20px; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .about { grid-template-columns: 1fr; }
+    .about-visual { order: -1; }
+    .hours-section { grid-template-columns: 1fr; margin: 0 0 60px; border-radius: 0; }
+    .contact-section { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: block; }
+  }
+  @media (max-width: 580px) {
+    section { padding: 64px 5%; }
+    .services-grid { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; flex-wrap: wrap; }
+    .hero-cards-row { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4.5 9.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 0v1c0 4.142 3.358 7.5 7.5 7.5s7.5-3.358 7.5-7.5v-1m-3 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 5.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm8 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM12 18.5v3"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <strong>Hekimoğlu</strong>
+      <span>Veteriner Kliniği</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#hizmetler">Hizmetler</a></li>
+    <li><a href="#hakkimizda">Hakkımızda</a></li>
+    <li><a href="#galeri">Galeri</a></li>
+    <li><a href="#yorumlar">Yorumlar</a></li>
+    <li><a href="#iletisim">İletişim</a></li>
+  </ul>
+
+  <a href="tel:05445475487" class="nav-cta">📞 0544 547 54 87</a>
+
+  <button class="hamburger" id="hamburger" aria-label="Menüyü aç">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#hizmetler">Hizmetler</a>
+  <a href="#hakkimizda">Hakkımızda</a>
+  <a href="#galeri">Galeri</a>
+  <a href="#yorumlar">Yorumlar</a>
+  <a href="#iletisim">İletişim</a>
+  <a href="tel:05445475487" class="cta">📞 Hemen Ara</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content fade-up">
+    <div class="hero-badge">Denizli'nin Güvenilir Veteriner Kliniği</div>
+    <h1>Sevdiklerinize <em>En İyi</em> Bakımı Sunuyoruz</h1>
+    <p class="hero-desc">
+      Evcil dostlarınızın sağlığı bizim önceliğimiz. Koruyucu hekimlik, teşhis ve tedaviden cerrahi müdahalelere kadar kapsamlı veteriner hizmetleri.
+    </p>
+    <div class="hero-actions">
+      <a href="https://wa.me/905445475487" class="btn-primary" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.122.554 4.112 1.523 5.836L.057 23.927l6.235-1.436A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.944 0-3.77-.497-5.355-1.369l-.384-.224-3.983.917.96-3.876-.246-.4A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        WhatsApp ile Yaz
+      </a>
+      <a href="tel:05445475487" class="btn-secondary">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+        Ara
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Yıllık Deneyim</div>
+      </div>
+      <div>
+        <div class="stat-num">5★</div>
+        <div class="stat-label">Google Puanı</div>
+      </div>
+      <div>
+        <div class="stat-num">7/24</div>
+        <div class="stat-label">Acil Hizmet</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual fade-up" style="transition-delay:.15s">
+    <div class="hero-card-main">
+      <div class="hero-img-placeholder">
+        <img src="https://img1.wsimg.com/isteam/ip/02319624-bd16-4ba0-98d0-f5b7fc28ac99/89ca970d-8be9-4a8f-84bd-a3bd8455fe12.jpg" alt="Hekimoğlu Veteriner Kliniği" loading="eager">
+      </div>
+      <div class="hero-card-info">
+        <p class="tag">Kliniğimiz</p>
+        <h3>Denizli Merkezefendi'de Hizmetinizdeyiz</h3>
+      </div>
+    </div>
+
+    <div class="hero-cards-row">
+      <div class="mini-card">
+        <div class="mini-card-icon teal">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm1 13H11V11h2v4zm0-6H11V7h2v2z"/></svg>
+        </div>
+        <h4>Acil Müdahale</h4>
+        <p>Gece gündüz acil hizmet</p>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-icon gold">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        </div>
+        <h4>Kolay Ulaşım</h4>
+        <p>9. Sokak No:21, Merkezefendi</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="hizmetler">
+  <div class="services-header">
+    <div class="fade-up">
+      <p class="section-label">Hizmetlerimiz</p>
+      <h2 class="section-title">Evcil Dostunuz İçin Eksiksiz Sağlık Hizmeti</h2>
+    </div>
+    <p class="section-desc fade-up" style="transition-delay:.1s">
+      Köpek, kedi ve diğer evcil hayvanlarınız için geniş kapsamlı veteriner hizmetleri sunuyoruz.
+    </p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <p class="service-num">01</p>
+      <div class="service-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M11 2v4H7l5 5 5-5h-4V2h-2zm-5 9H2v2h4.17l-3.58 3.59L4 18l4-4 4 4 1.41-1.41L9.83 13H14v-2H6zM20 4l-4 4 4 4V9h4V7h-4V4z"/></svg>
+      </div>
+      <h3>Koruyucu Hekimlik</h3>
+      <p>Aşılama, iç ve dış parazit tedavisi, düzenli sağlık kontrolleri ile hastalıkları önceden önleyin.</p>
+    </div>
+
+    <div class="service-card fade-up" style="transition-delay:.08s">
+      <p class="service-num">02</p>
+      <div class="service-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+      </div>
+      <h3>Teşhis & Tedavi</h3>
+      <p>Gelişmiş tanı yöntemleri ile hastalıkların doğru teşhisi ve etkin tedavi protokolleri uygulanır.</p>
+    </div>
+
+    <div class="service-card fade-up" style="transition-delay:.16s">
+      <p class="service-num">03</p>
+      <div class="service-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20c4 0 4-2 8-2s4 2 8 2v-2c-4 0-4-2-8-2-1.13 0-1.9.16-2.53.33C14.28 12.82 16 10.5 17 8z"/></svg>
+      </div>
+      <h3>Cerrahi Müdahale</h3>
+      <p>Kısırlaştırma operasyonları dahil çeşitli cerrahi prosedürler hijyenik ortamda gerçekleştirilir.</p>
+    </div>
+
+    <div class="service-card fade-up" style="transition-delay:.06s">
+      <p class="service-num">04</p>
+      <div class="service-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.07-.44.18-.86.18-1a3 3 0 0 0-3-3 3 3 0 0 0-2.24 1.01L12 3.77l-.76-.76A3 3 0 0 0 9 2 3 3 0 0 0 6 5c0 .14.11.56.18 1H4a2 2 0 0 0-2 2v2a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V8a2 2 0 0 0-2-2zm-8.5 0h-3C8.22 5.67 8 5.35 8 5a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .95.43L11.5 6zm4.5 0h-3l1.55-1.57A1.3 1.3 0 0 1 15 4a1 1 0 0 1 1 1c0 .35-.22.67-.5 1zM3 11v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8H3z"/></svg>
+      </div>
+      <h3>Beslenme Danışmanlığı</h3>
+      <p>Hayvanınızın yaşına, cinsine ve sağlık durumuna özel beslenme programları hazırlanır.</p>
+    </div>
+
+    <div class="service-card fade-up" style="transition-delay:.12s">
+      <p class="service-num">05</p>
+      <div class="service-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+      </div>
+      <h3>Mikro Çip & Pasaport</h3>
+      <p>Resmi mikro çip uygulaması ve evcil hayvan pasaportu işlemleri eksiksiz yapılır.</p>
+    </div>
+
+    <div class="service-card fade-up" style="transition-delay:.2s">
+      <p class="service-num">06</p>
+      <div class="service-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"/></svg>
+      </div>
+      <h3>Acil Servis</h3>
+      <p>Acil durumlar için saat fark etmeksizin ulaşabilirsiniz. Hızlı müdahale önceliğimizdir.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="hakkimizda" style="padding: 96px 5%;">
+  <div class="about fade-up">
+    <div class="about-visual">
+      <div class="about-img-wrap">
+        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&q=80" alt="Veteriner muayene" loading="lazy">
+      </div>
+      <div class="about-badge-float">
+        <strong>10+</strong>
+        <span>Yıllık<br>Deneyim</span>
+      </div>
+    </div>
+
+    <div class="about-content">
+      <p class="section-label">Hakkımızda</p>
+      <h2 class="section-title">Dostlarınızı Ailemiz Gibi Seviyoruz</h2>
+      <p class="section-desc">
+        Hekimoğlu Veteriner Kliniği olarak Denizli Merkezefendi'de yıllardır evcil hayvan sahiplerine güvenilir ve kaliteli veteriner hizmeti sunuyoruz. Deneyimli kadromuz ve modern ekipmanlarımızla dostlarınıza en iyi bakımı veriyoruz.
+      </p>
+
+      <ul class="feature-list">
+        <li>
+          <div class="feature-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></div>
+          <span>Deneyimli ve sertifikalı veteriner hekimler</span>
+        </li>
+        <li>
+          <div class="feature-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></div>
+          <span>Steril ve hijyenik klinik ortamı</span>
+        </li>
+        <li>
+          <div class="feature-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></div>
+          <span>7/24 acil durum desteği</span>
+        </li>
+        <li>
+          <div class="feature-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></div>
+          <span>Şeffaf fiyatlandırma politikası</span>
+        </li>
+        <li>
+          <div class="feature-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></div>
+          <span>İlaç ve mama desteği mevcut</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS -->
+<div class="hours-section fade-up">
+  <div class="hours-left">
+    <p class="section-label">Çalışma Saatleri</p>
+    <h2 class="section-title">Ne Zaman Gelebilirsiniz?</h2>
+    <p>Mesai saatlerimizde randevusuz gelebilirsiniz. Acil durumlarda ise her saat arayabilirsiniz.</p>
+
+    <div class="emergency-box">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+      <div>
+        <strong>Acil Durumda Her Saat Arayın</strong>
+        <span>0544 547 54 87 numarasından 7/24 ulaşabilirsiniz</span>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <table class="hours-table">
+      <tr class="today">
+        <td>Pazartesi – Cumartesi <span class="badge-open">AÇIK</span></td>
+        <td>09:30 – 00:00</td>
+      </tr>
+      <tr>
+        <td>Pazar</td>
+        <td>Randevu ile</td>
+      </tr>
+    </table>
+
+    <div style="margin-top: 32px; display: flex; flex-direction: column; gap: 14px;">
+      <a href="tel:05445475487" class="btn-primary" style="justify-content: center;">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+        0544 547 54 87
+      </a>
+      <a href="https://wa.me/905445475487" class="btn-whatsapp" style="justify-content: center;" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.122.554 4.112 1.523 5.836L.057 23.927l6.235-1.436A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.944 0-3.77-.497-5.355-1.369l-.384-.224-3.983.917.96-3.876-.246-.4A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        WhatsApp ile Yaz
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="galeri">
+  <div class="gallery-header fade-up">
+    <p class="section-label">Fotoğraf Galerisi</p>
+    <h2 class="section-title">Kliniğimizden Kareler</h2>
+    <p class="section-desc">Evcil dostlarımıza sunduğumuz hizmetlerden ve kliniğimizden bir bakış.</p>
+  </div>
+
+  <div class="gallery-grid fade-up">
+    <!-- Sol sütun — uzun kart -->
+    <div class="gallery-item tall h460">
+      <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=600&q=80" alt="Mutlu köpek" loading="lazy">
+      <div class="overlay"><span>Dostlarımız</span></div>
+    </div>
+
+    <!-- Orta üst -->
+    <div class="gallery-item h220">
+      <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&q=80" alt="Köpek muayene" loading="lazy">
+      <div class="overlay"><span>Muayene</span></div>
+    </div>
+
+    <!-- Sağ üst -->
+    <div class="gallery-item h220">
+      <img src="https://images.unsplash.com/photo-1615751072497-5f5169febe17?w=600&q=80" alt="Kedi bakımı" loading="lazy">
+      <div class="overlay"><span>Kedi Bakımı</span></div>
+    </div>
+
+    <!-- Orta alt -->
+    <div class="gallery-item h220">
+      <img src="https://images.unsplash.com/photo-1601758124510-52d02ddb7cbd?w=600&q=80" alt="Veteriner ve köpek" loading="lazy">
+      <div class="overlay"><span>Uzman Ekibimiz</span></div>
+    </div>
+
+    <!-- Sağ alt -->
+    <div class="gallery-item h220">
+      <img src="https://images.unsplash.com/photo-1535268647677-300dbf3d78d1?w=600&q=80" alt="Küçük kedi" loading="lazy">
+      <div class="overlay"><span>Yavru Bakımı</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lbClose">✕</button>
+  <img id="lbImg" src="" alt="">
+</div>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="yorumlar">
+  <div class="reviews-header fade-up">
+    <p class="section-label">Müşteri Yorumları</p>
+    <h2 class="section-title">Evcil Dostları İçin Bize Güvendiler</h2>
+    <p class="section-desc">Gerçek müşterilerimizin deneyimleri.</p>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card fade-up">
+      <div class="stars">
+        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+      </div>
+      <p class="review-text">"Kedim hasta olduğunda gece geç saatte aradım, hemen ilgilendiler. Çok ilgili ve şefkatli bir ekip. Kesinlikle tavsiye ederim!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">AK</div>
+        <div>
+          <div class="reviewer-name">Ayşe K.</div>
+          <div class="reviewer-date">Google Yorumu</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card fade-up" style="transition-delay:.08s">
+      <div class="stars">
+        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+      </div>
+      <p class="review-text">"Köpeğimin ameliyatı için çok endişeliydim ama klinik gerçekten profesyonel. Her şeyi detaylıca anlattılar ve ameliyat çok iyi geçti."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">MT</div>
+        <div>
+          <div class="reviewer-name">Mehmet T.</div>
+          <div class="reviewer-date">Google Yorumu</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card fade-up" style="transition-delay:.16s">
+      <div class="stars">
+        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+      </div>
+      <p class="review-text">"Yıllardır burayı kullanıyoruz. Her zaman güler yüzlü, fiyatlar makul ve en önemlisi hayvanları gerçekten seviyorlar. Harika bir klinik."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">FY</div>
+        <div>
+          <div class="reviewer-name">Fatma Y.</div>
+          <div class="reviewer-date">Google Yorumu</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align: center; margin-top: 48px;">
+    <a href="https://hekimogluveteriner.com/google-yorumlar%C4%B1m%C4%B1z" class="btn-secondary" target="_blank">
+      Tüm Google Yorumlarını Gör →
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="iletisim">
+  <div class="contact-info fade-up">
+    <p class="section-label">İletişim</p>
+    <h2 class="section-title">Bize Ulaşın</h2>
+    <p class="section-desc">Sorularınız için aramaktan çekinmeyin. Randevu almak için de arayabilirsiniz.</p>
+
+    <div class="contact-item">
+      <div class="contact-item-icon">
+        <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+      </div>
+      <div>
+        <h4>Telefon</h4>
+        <a href="tel:05445475487">0544 547 54 87</a>
+      </div>
+    </div>
+
+    <div class="contact-item">
+      <div class="contact-item-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      </div>
+      <div>
+        <h4>Adres</h4>
+        <p>Yenişehir, 9. Sokak No:21<br>Merkezefendi / Denizli</p>
+      </div>
+    </div>
+
+    <div class="contact-item">
+      <div class="contact-item-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"/></svg>
+      </div>
+      <div>
+        <h4>Çalışma Saatleri</h4>
+        <p>Pzt – Cmt: 09:30 – 00:00<br>Pazar: Randevu ile</p>
+      </div>
+    </div>
+
+    <div class="contact-actions">
+      <a href="https://wa.me/905445475487" class="btn-whatsapp" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.122.554 4.112 1.523 5.836L.057 23.927l6.235-1.436A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.944 0-3.77-.497-5.355-1.369l-.384-.224-3.983.917.96-3.876-.246-.4A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        WhatsApp
+      </a>
+      <a href="tel:05445475487" class="btn-call">
+        <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+        Hemen Ara
+      </a>
+    </div>
+  </div>
+
+  <div class="fade-up" style="transition-delay:.1s">
+    <a href="https://maps.google.com/?q=Yenişehir+9.+Sokak+No:21+Merkezefendi+Denizli" target="_blank" class="map-embed">
+      <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      <span>Google Maps'te Görüntüle</span>
+      <span style="font-size: 12px; color: var(--teal);">Yenişehir, 9. Sokak No:21, Merkezefendi / Denizli</span>
+    </a>
+
+    <div style="background: var(--teal-light); border-radius: 16px; padding: 24px; margin-top: 20px; border: 1px solid rgba(26,122,107,0.15);">
+      <p style="font-size: 14px; font-weight: 600; color: var(--teal); margin-bottom: 12px;">📍 Nasıl Gidilir?</p>
+      <p style="font-size: 14px; color: var(--bark-mid); line-height: 1.6;">Merkezefendi ilçesinde, Yenişehir Mahallesi 9. Sokak'ta bulunuyoruz. Çevre yolundan kolayca ulaşabilirsiniz.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="white">
+            <path d="M4.5 9.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm15 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 5.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm8 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM12 9c-2.761 0-5 2.015-5 4.5C7 16.538 9.239 19 12 19s5-2.462 5-5.5C17 11.015 14.761 9 12 9z"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <strong>Hekimoğlu</strong>
+          <span style="color: rgba(255,255,255,0.4);">Veteriner Kliniği</span>
+        </div>
+      </a>
+      <p>Denizli Merkezefendi'de evcil hayvanlarınıza güvenilir ve şefkatli veteriner hizmetleri sunuyoruz.</p>
+    </div>
+
+    <div class="footer-col">
+      <h5>Hızlı Bağlantılar</h5>
+      <ul>
+        <li><a href="#hizmetler">Hizmetlerimiz</a></li>
+        <li><a href="#hakkimizda">Hakkımızda</a></li>
+        <li><a href="#yorumlar">Yorumlar</a></li>
+        <li><a href="#iletisim">İletişim</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>İletişim</h5>
+      <ul>
+        <li><a href="tel:05445475487">0544 547 54 87</a></li>
+        <li><a href="https://wa.me/905445475487" target="_blank">WhatsApp</a></li>
+        <li><a href="https://www.instagram.com/hekimogluveterinerklinigi/" target="_blank">Instagram</a></li>
+        <li><a href="https://www.facebook.com/1737592819651744" target="_blank">Facebook</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 Hekimoğlu Veteriner Kliniği — Tüm hakları saklıdır.</span>
+    <div class="social-links">
+      <a href="https://www.instagram.com/hekimogluveterinerklinigi/" target="_blank" aria-label="Instagram">
+        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </a>
+      <a href="https://www.facebook.com/1737592819651744" target="_blank" aria-label="Facebook">
+        <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
+      <a href="https://wa.me/905445475487" target="_blank" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.122.554 4.112 1.523 5.836L.057 23.927l6.235-1.436A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.944 0-3.77-.497-5.355-1.369l-.384-.224-3.983.917.96-3.876-.246-.4A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  document.querySelectorAll('.gallery-item').forEach(item => {
+    item.addEventListener('click', () => {
+      lbImg.src = item.querySelector('img').src;
+      lbImg.alt = item.querySelector('img').alt;
+      lightbox.classList.add('open');
+    });
+  });
+  document.getElementById('lbClose').addEventListener('click', () => lightbox.classList.remove('open'));
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.classList.remove('open'); });
+
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Mobile hamburger
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  hamburger.addEventListener('click', () => {
+    mobileNav.classList.toggle('open');
+  });
+  mobileNav.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => mobileNav.classList.remove('open'));
+  });
+
+  // Fade-up on scroll
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  fadeEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
